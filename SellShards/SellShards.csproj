@@ -13,9 +13,6 @@
     <AnalysisMode>recommended</AnalysisMode>
     <!-- Ignore warning about processor architecture mismatch with PlayMaker ConditionalExpression -->
     <NoWarn>$(NoWarn);MSB3270</NoWarn>
-    <RestorePackagesWithLockFile>True</RestorePackagesWithLockFile>
-    <!-- CI environment variable is automatically set by GitHub actions -->
-    <RestoreLockedMode Condition="'$(CI)' == 'true'">True</RestoreLockedMode>
     <!--Allow access of private members at runtime.-->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!--Shortens and anonymizes paths in debug symbols relative to the project directory. Breakpoints will not work, however.-->
@@ -31,7 +28,7 @@
     <PackageReference Include="HarmonyX" Version="2.9.0" />
     <PackageReference Include="Hamunii.BepInEx.AutoPlugin" Version="2.1.0" PrivateAssets="all" />
     <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.26.0" PrivateAssets="all" />
-    <PackageReference Include="Silksong.FsmUtil" Version="0.3.16" />
+    <PackageReference Include="Silksong.FsmUtil" Version="0.3.17" />
   </ItemGroup>
   <ItemGroup Condition="'$(DllPath)' == ''">
     <PackageReference Include="Silksong.GameLibs" Version="*-*" Publicize="false" />
@@ -61,10 +58,10 @@
     <None Include="..\CHANGELOG.md" Link="Deployment\CHANGELOG.md" />
     <None Include="..\Directory.Build.props" Link="Deployment\Directory.Build.props" />
     <None Include="..\thunderstore\thunderstore.toml" Link="Deployment\thunderstore.toml" />
-    <None Include="..\languages\en.json" Link="Deployment\en.json" />
+    <None Include="..\languages\en.json" Link="Deployment\Languages\en.json" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Deployment\" />
+    <Folder Include="Deployment\Languages\" />
   </ItemGroup>
   <Target Name="CopyAndPackageMod" AfterTargets="PostBuildEvent">
     <ItemGroup>

@@ -98,8 +98,6 @@ namespace SellShards.Helpers
             FsmUtil.AddTransition(__instance, yesNoState.Name, "NO", noState.Name);
             FsmUtil.AddTransition(__instance, yesState.Name, "FINISHED", noState.Name);
             FsmUtil.AddTransition(__instance, noState.Name, "FINISHED", "Idle");
-
-            
         }
     }
 }
